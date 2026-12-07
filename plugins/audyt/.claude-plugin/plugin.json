@@ -1,0 +1,8 @@
+{
+  "name": "audyt",
+  "description": "Audyt aplikacji przed publikacją: bezpieczeństwo i prawo w jednym wyniku dla twórcy. Trzy skille: audyt (obie części po kolei), audyt-bezpieczenstwa i audyt-prawny. Wersja beta.",
+  "version": "0.9.0",
+  "author": {
+    "name": "Akademia Automatyzacji"
+  }
+}

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wynik audytu</title>
+<style>
+  :root {
+    --tusz: #141414;
+    --plotno: #FAF8F4;
+    --karta: #FFFFFF;
+    --tlo2: #F6F3EC;
+    --akcent: #E8590C;
+    --szary: #6E6A61;
+    --linie: #E5E1D8;
+    --zielen: #2F9E44;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--plotno);
+    background-image:
+      linear-gradient(rgba(20,20,20,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20,20,20,0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--tusz);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .strona { max-width: 780px; margin: 0 auto; padding: 48px 20px 96px; }
+  .naglowek { margin-bottom: 40px; }
+  .etykieta { color: var(--szary); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  h1 {
+    font-family: "Archivo Black", "Arial Black", Impact, system-ui, sans-serif;
+    font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em;
+    font-size: clamp(30px, 6vw, 46px); line-height: 1.05; margin: 8px 0 16px;
+    overflow-wrap: anywhere;
+  }
+  .stan { color: var(--szary); font-size: 15px; margin: 0 0 16px; }
+  .spis { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spis a {
+    display: inline-block; padding: 6px 14px; border: 1px solid var(--tusz); border-radius: 999px;
+    color: var(--tusz); text-decoration: none; font-size: 14px; font-weight: 700; background: var(--karta);
+  }
+  .spis a:hover { background: var(--tusz); color: var(--plotno); }
+
+  .czesc { margin-top: 64px; }
+  .czesc-tytul {
+    font-family: "Archivo Black", "Arial Black", Impact, system-ui, sans-serif;
+    font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em;
+    font-size: clamp(26px, 5vw, 36px); line-height: 1.1; margin: 0 0 12px;
+    padding-top: 20px; border-top: 4px solid var(--tusz);
+  }
+  .czesc > p { color: var(--szary); font-size: 15px; margin: 0 0 8px; }
+
+  .sekcja { margin-top: 36px; }
+  .sekcja-tytul { font-size: 22px; line-height: 1.25; margin: 0 0 14px; font-weight: 800; }
+  .sekcja > p { margin: 0 0 12px; }
+
+  .sekcja[class*="sek-najkrocej"] {
+    background: var(--tlo2); border-left: 4px solid var(--tusz); border-radius: 0 14px 14px 0; padding: 20px 22px;
+  }
+  .sekcja[class*="sek-najkrocej"] .sekcja-tytul { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--szary); margin-bottom: 8px; }
+  .sekcja[class*="sek-najkrocej"] p { font-size: 18px; }
+  .sekcja[class*="sek-najkrocej"] p:last-child { margin-bottom: 0; }
+
+  .karta {
+    background: var(--karta); border: 1px solid var(--linie); border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(20,20,20,0.06); padding: 22px 24px; margin: 0 0 16px;
+  }
+  .karta-tytul { font-size: 19px; line-height: 1.3; margin: 0 0 12px; font-weight: 800; display: flex; gap: 12px; align-items: flex-start; }
+  .karta p { margin: 0 0 10px; }
+  .karta p:last-child { margin-bottom: 0; }
+  .nr {
+    display: inline-block; flex: none; background: var(--akcent); color: #fff; border-radius: 6px;
+    padding: 1px 8px; font-size: 14px; font-weight: 800; line-height: 1.6; white-space: nowrap;
+  }
+  li .nr { margin-right: 8px; }
+
+  ul, ol { margin: 0 0 12px; padding-left: 24px; }
+  li { margin: 0 0 10px; }
+  ul.lista { list-style: none; padding-left: 0; }
+  ul.lista > li { position: relative; padding-left: 22px; }
+  ul.lista > li::before { content: ""; position: absolute; left: 4px; top: 0.72em; width: 6px; height: 6px; background: var(--tusz); border-radius: 50%; }
+  .sekcja[class*="w-porzadku"] ul.lista > li::before {
+    content: "✓"; background: none; color: var(--zielen); font-weight: 800; top: 0; left: 0; width: auto; height: auto;
+  }
+  ul.pola { list-style: none; padding-left: 0; }
+  ul.pola > li { position: relative; padding-left: 30px; }
+  ul.pola > li::before {
+    content: ""; position: absolute; left: 0; top: 0.28em; width: 16px; height: 16px;
+    border: 2px solid var(--tusz); border-radius: 4px; background: var(--karta);
+  }
+  ul.pola > li.zrobione::before { content: "✓"; color: #fff; background: var(--zielen); border-color: var(--zielen); font-size: 12px; line-height: 13px; text-align: center; font-weight: 800; }
+  ol { padding-left: 26px; }
+  ol > li::marker { font-weight: 800; }
+
+  code {
+    font: 0.86em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--tlo2); border: 1px solid var(--linie); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere;
+  }
+  blockquote { margin: 0 0 12px; padding: 10px 16px; border-left: 3px solid var(--akcent); background: var(--karta); color: var(--tusz); }
+  .brak { background: var(--karta); border: 1px solid var(--linie); border-radius: 14px; padding: 20px; }
+  .stopka { margin-top: 72px; color: var(--szary); font-size: 13px; }
+
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    .strona { max-width: none; padding: 0; }
+    .spis { display: none; }
+    .karta { box-shadow: none; break-inside: avoid; }
+    .czesc { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<div class="strona">
+  <div id="wynik"></div>
+  <p class="stopka">Ta strona pokazuje treść pliku wynik.md z tego samego folderu. Szczegóły techniczne i brief dla prawnika są w folderze zalaczniki.</p>
+</div>
+
+<script type="text/markdown" id="tresc">
+WKLEJ_TUTAJ_TRESC_WYNIKU
+</script>
+
+<script>
+(function () {
+  // Treść jest wklejona z ukośnikiem wstecznym po znaku mniejszości przed zamknięciem znacznika
+  // i przed otwarciem komentarza (wspolny-wynik.md), żeby cytat z raportu nie zakończył
+  // znacznika skryptu. Tu zamiana jest odwracana przed wyświetleniem.
+  var src = document.getElementById('tresc').textContent.replace(/\r/g, '')
+    .replace(/<\\\//g, '<' + '/').replace(/<\\!--/g, '<' + '!--');
+  var cel = document.getElementById('wynik');
+  if (src.indexOf('WKLEJ_TUTAJ' + '_TRESC_WYNIKU') !== -1) {
+    cel.innerHTML = '<p class="brak">Szablon bez treści. Wklej tu zawartość pliku wynik.md.</p>';
+    return;
+  }
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var NR = '([A-Z]\\d+(?:\\s?[-–]\\s?[A-Z]?\\d+)?)';
+  function inl(s) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+  function zNumerem(html) {
+    return html.replace(new RegExp('^<strong>' + NR + '\\.\\s*'), '<span class="nr">$1</span><strong>');
+  }
+  function slug(s) {
+    return s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  var bloki = [], akapit = [], lista = null;
+  function koniecAkapitu() { if (akapit.length) { bloki.push({ t: 'p', x: akapit.join(' ') }); akapit = []; } }
+  function koniecListy() { if (lista) { bloki.push(lista); lista = null; } }
+  function doListy(typ, poz) {
+    koniecAkapitu();
+    if (!lista || lista.t !== typ) { koniecListy(); lista = { t: typ, poz: [] }; }
+    lista.poz.push(poz);
+  }
+
+  src.split('\n').forEach(function (surowa) {
+    var l = surowa.replace(/\s+$/, ''), m;
+    if (!l.trim()) { koniecAkapitu(); koniecListy(); return; }
+    if ((m = l.match(/^(#{1,3})\s+(.*)$/))) { koniecAkapitu(); koniecListy(); bloki.push({ t: 'h' + m[1].length, x: m[2] }); return; }
+    if ((m = l.match(/^\s*[-*]\s+\[( |x|X)\]\s+(.*)$/))) { doListy('pola', { x: m[2], zrobione: m[1] !== ' ' }); return; }
+    if ((m = l.match(/^\s*[-*]\s+(.*)$/))) { doListy('ul', { x: m[1] }); return; }
+    if ((m = l.match(/^\s*\d+\.\s+(.*)$/))) { doListy('ol', { x: m[1] }); return; }
+    if ((m = l.match(/^>\s?(.*)$/))) { koniecAkapitu(); koniecListy(); bloki.push({ t: 'q', x: m[1] }); return; }
+    if (lista && /^\s+\S/.test(surowa)) { lista.poz[lista.poz.length - 1].x += ' ' + l.trim(); return; }
+    koniecListy();
+    if (/^\*\*[^*]+:\*\*/.test(l.trim())) { koniecAkapitu(); }
+    akapit.push(l.trim());
+  });
+  koniecAkapitu(); koniecListy();
+
+  var html = '', tytul = null, czesci = [], wKarcie = false, wSekcji = false, wCzesci = false, naglowek = '';
+  function zamknijKarte() { if (wKarcie) { html += '</article>'; wKarcie = false; } }
+  function zamknijSekcje() { zamknijKarte(); if (wSekcji) { html += '</div>'; wSekcji = false; } }
+  function zamknijCzesc() { zamknijSekcje(); if (wCzesci) { html += '</section>'; wCzesci = false; } }
+
+  bloki.forEach(function (b) {
+    if (b.t === 'h1') {
+      if (tytul === null) { tytul = b.x; return; }
+      zamknijCzesc();
+      var id = 'czesc-' + slug(b.x);
+      czesci.push({ id: id, x: b.x });
+      html += '<section class="czesc" id="' + id + '"><h2 class="czesc-tytul">' + inl(b.x) + '</h2>';
+      wCzesci = true; return;
+    }
+    if (b.t === 'h2') {
+      zamknijSekcje();
+      html += '<div class="sekcja sek-' + slug(b.x) + '"><h3 class="sekcja-tytul">' + inl(b.x) + '</h3>';
+      wSekcji = true; return;
+    }
+    if (b.t === 'h3') {
+      zamknijKarte();
+      var m = b.x.match(new RegExp('^' + NR + '\\.\\s+(.*)$'));
+      html += '<article class="karta"><h4 class="karta-tytul">' +
+        (m ? '<span class="nr">' + esc(m[1]) + '</span><span>' + inl(m[2]) + '</span>' : '<span>' + inl(b.x) + '</span>') + '</h4>';
+      wKarcie = true; return;
+    }
+    var kawalek = '';
+    if (b.t === 'p') { kawalek = '<p>' + inl(b.x) + '</p>'; }
+    else if (b.t === 'q') { kawalek = '<blockquote>' + inl(b.x) + '</blockquote>'; }
+    else if (b.t === 'ul') { kawalek = '<ul class="lista">' + b.poz.map(function (p) { return '<li>' + zNumerem(inl(p.x)) + '</li>'; }).join('') + '</ul>'; }
+    else if (b.t === 'ol') { kawalek = '<ol>' + b.poz.map(function (p) { return '<li>' + inl(p.x) + '</li>'; }).join('') + '</ol>'; }
+    else if (b.t === 'pola') { kawalek = '<ul class="pola">' + b.poz.map(function (p) { return '<li' + (p.zrobione ? ' class="zrobione"' : '') + '>' + inl(p.x) + '</li>'; }).join('') + '</ul>'; }
+    if (!wCzesci) { naglowek += kawalek.replace('<p>', '<p class="stan">'); } else { html += kawalek; }
+  });
+  zamknijCzesc();
+
+  var spis = czesci.length > 1
+    ? '<nav class="spis">' + czesci.map(function (c) { return '<a href="#' + c.id + '">' + esc(c.x) + '</a>'; }).join('') + '</nav>'
+    : '';
+  var m2 = (tytul || 'Wynik audytu').match(/^([^:]+):\s*(.+)$/);
+  cel.innerHTML = '<header class="naglowek"><div class="etykieta">' + esc(m2 ? m2[1] : 'Wynik audytu') + '</div><h1>' +
+    inl(m2 ? m2[2] : (tytul || 'Wynik audytu')) + '</h1>' + naglowek + spis + '</header>' + html;
+  document.title = tytul || 'Wynik audytu';
+})();
+</script>
+</body>
+</html>

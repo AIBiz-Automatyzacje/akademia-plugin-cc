@@ -12,6 +12,8 @@ Plugin do Claude Code z kursu „Zbuduj aplikację w Claude Code” (Akademia Au
 
 Po nazwie skilla podajesz plik albo opis, np. `/akademia-plugin-cc:zaplanuj docs/poprawki.md`.
 
+W tym repo jest też drugi plugin, `audyt`, który sprawdza aplikację przed publikacją pod kątem bezpieczeństwa i prawa. Opis jest niżej, w sekcji „Plugin audyt (beta)”.
+
 ## Kopiuj styl
 
 Podajesz adres strony, która Ci się podoba, a skill otwiera ją w przeglądarce wbudowanej w aplikację desktopową Claude. Robi zrzuty ekranu w widoku komputera i telefonu, odczytuje prawdziwe kolory, czcionki, zaokrąglenia i cienie, po czym zapisuje je w pliku `design.md` w głównym folderze projektu.
@@ -22,6 +24,28 @@ Podajesz adres strony, która Ci się podoba, a skill otwiera ją w przeglądarc
 
 W następnym poleceniu wystarczy napisać na przykład „Zbuduj ekran logowania. Wygląd weź z pliku @design.md”. Skill bierze z cudzej strony tylko wygląd. Teksty, zdjęcia i logo zostają tam, gdzie były. Płatną czcionkę zamienia na darmową z Google Fonts, a za słabo widoczny tekst przyciemnia albo rozjaśnia, żeby dało się go przeczytać. Bez wbudowanej przeglądarki (na przykład w terminalu) skill odczyta kolory i czcionki z kodu strony i uprzedzi, że pracuje bez zrzutów.
 
+## Plugin `audyt` (beta)
+
+Drugi plugin w tym repo. Sprawdza bezpieczeństwo i stronę prawną aplikacji przed publikacją i oddaje jeden wynik do przeczytania w przeglądarce: co się może stać, dlaczego to Twój problem i co zrobić, od najpilniejszego. Obok wyniku zostawia załączniki z plikami i liniami dla asystenta AI oraz brief dla prawnika.
+
+| Skill | Co robi | Co zostawia |
+|---|---|---|
+| `/audyt:audyt` | Robi obie części po kolei: bezpieczeństwo, sprawdzenie raportu przez drugiego agenta, prawo | `docs/audyt/wynik.html` i `docs/audyt/wynik.md` |
+| `/audyt:audyt-bezpieczenstwa` | Czyta kod i konfigurację. Sprawdza, kto ma dostęp do czyich danych, czy w repo nie ma kluczy, czy biblioteki nie mają znanych dziur i jak ustawione są usługi u dostawców | załącznik techniczny w `docs/audyt/zalaczniki/` |
+| `/audyt:audyt-prawny` | Sprawdza, czy regulamin, polityka prywatności i checkboxy zgadzają się z tym, co aplikacja robi (RODO, AI Act, prawo konsumenckie) | raport luk i brief dla prawnika w `docs/audyt/zalaczniki/` |
+
+W folderze projektu wpisujesz `/audyt:audyt`. Audyt zadaje najwyżej jedno pytanie, o zgodę na doinstalowanie skanerów, których brakuje na komputerze. W naszych testach pełny przebieg trwał od 25 do 50 minut. Audyt niczego nie naprawia i nie zmienia kodu, zapisuje tylko folder `docs/audyt/`. Naprawy zlecasz asystentowi osobno, według numerów z wyniku, np. „napraw B1 i B2”.
+
+### Zanim uruchomisz
+
+- To wersja beta. Dwa przebiegi na tej samej aplikacji potrafią dać różne listy i trafny punkt z jednego może wypaść z drugiego. Brak punktu w wyniku nie znaczy, że dany obszar jest bezpieczny.
+- Część o bezpieczeństwie to przegląd kodu i konfiguracji, a nie test penetracyjny.
+- Część prawna nie jest poradą prawną. Pokazuje braki do omówienia z prawnikiem i przygotowuje dla niego brief. Metodyka pochodzi z materiałów kancelarii udostępnionych w Akademii Automatyzacji, a reguły spoza nich mają oznaczenie `[Dodatek AI]`.
+- Audyt czyta ustawienia u dostawców (GitHub, baza, hosting) narzędziami zalogowanymi na Twoim komputerze, tylko do odczytu. Jeśli tego nie chcesz, dopisz w poleceniu „tylko kod” albo „bez produkcji”.
+- Wynik to mapa słabych miejsc Twojej aplikacji. W publicznym repozytorium audyt sam wyłącza folder `docs/audyt/` z Gita. Nie dodawaj go tam ręcznie.
+- Uruchamiaj na Opusie. W naszym teście Sonnet znalazł te same problemy, ale częściej mylił się w ocenie ich wagi.
+- W sesji bez okna (`claude -p`, zadanie z harmonogramu) ustaw zmienną `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`. Bez niej Claude Code przerywa zadania w tle po 10 minutach i audyt się nie kończy.
+
 ## Instalacja
 
 ### W aplikacji desktopowej Claude
@@ -29,7 +53,7 @@ W następnym poleceniu wystarczy napisać na przykład „Zbuduj ekran logowania
 1. Otwórz **Customize**, potem **Plugins**.
 2. Kliknij **Add**, a następnie **Add marketplace**.
 3. Wpisz adres `AIBiz-Automatyzacje/akademia-plugin-cc` i zatwierdź.
-4. Na liście pluginów zainstaluj `akademia-plugin-cc`.
+4. Na liście pluginów zainstaluj `akademia-plugin-cc`, a jeśli chcesz też audyt, `audyt`.
 
 ### W terminalu
 
@@ -38,6 +62,12 @@ W sesji Claude Code wpisz po kolei:
 ```
 /plugin marketplace add AIBiz-Automatyzacje/akademia-plugin-cc
 /plugin install akademia-plugin-cc@akademia-automatyzacji
+```
+
+Plugin z audytem instalujesz osobno:
+
+```
+/plugin install audyt@akademia-automatyzacji
 ```
 
 ## Czego potrzebuje projekt

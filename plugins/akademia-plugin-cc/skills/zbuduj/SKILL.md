@@ -24,6 +24,8 @@ To może być ścieżka do planu i dodatkowe uwagi (np. „zacznij od kroku 6”
 
 Sprawdź sekcję „Do przygotowania przez operatora”. Jeśli jakikolwiek punkt jest nieodhaczony, zatrzymaj się i wypisz, czego brakuje. Nie zgaduj decyzji i nie zaczynaj „tego, co się da”, bo praca oparta na brakującej decyzji zwykle idzie do kosza. Wyjątek: operator wyraźnie każe zacząć od kroków, które od brakującego punktu nie zależą.
 
+Jeśli plan ma na górze pole „Gałąź”, przed pierwszym krokiem przejdź na tę gałąź: `git switch <gałąź>`, a gdy jej jeszcze nie ma, `git switch -c <gałąź>`. Niezapisane zmiany (np. sam plan) przechodzą razem z Tobą. Gdy plan dzieli kroki na grupy, i tak robisz je po kolei, jeden po drugim (równolegle robi je workflow `zbuduj-wf`).
+
 ## 3. Buduj krok po kroku
 
 Dla każdego kroku, w kolejności z planu:

@@ -1,18 +1,31 @@
 # akademia-plugin-cc: od pomysłu do gotowej zmiany
 
-Plugin do Claude Code z kursu „Zbuduj aplikację w Claude Code” (Akademia Automatyzacji). Cztery skille, które prowadzą zmianę w Twoim narzędziu od pomysłu do zapisu na GitHubie, skill, który kopiuje wygląd wskazanej strony, i agent, który sprawdza wynik w przeglądarce.
+Plugin do Claude Code z kursu „Zbuduj aplikację w Claude Code” (Akademia Automatyzacji). Cztery skille, które prowadzą zmianę w Twoim narzędziu od pomysłu do zapisu na GitHubie, workflow, który buduje plan kilkoma agentami naraz, skill, który kopiuje wygląd wskazanej strony, i agent, który sprawdza wynik w przeglądarce.
 
 | Skill | Co robi | Co zostawia |
 |---|---|---|
 | `/akademia-plugin-cc:pomysl` | Przegaduje pomysł, podważa go i wydaje werdykt: robimy, odkładamy albo odrzucamy | plik w `docs/pomysly/` |
 | `/akademia-plugin-cc:zaplanuj` | Zamienia uzgodnioną zmianę w plan z krokami i listą rzeczy, które musisz przygotować | plik w `docs/plany/` |
 | `/akademia-plugin-cc:zbuduj` | Buduje według planu, krok po kroku, z testami i sprawdzeniem przez testera | odhaczone kroki w planie |
-| `/akademia-plugin-cc:domknij` | Aktualizuje `CLAUDE.md`, przenosi plan do `docs/archiwum/`, robi commit i push | plan w archiwum z datą wykonania |
+| `/akademia-plugin-cc:zbuduj-wf` | Workflow: buduje ten sam plan grupami, kroki jednej grupy naraz, z testami po każdej grupie i testerem na końcu | odhaczone kroki i odstępstwa w planie, raport |
+| `/akademia-plugin-cc:domknij` | Scala gałąź zmiany z `main`, aktualizuje `CLAUDE.md`, przenosi plan do `docs/archiwum/`, robi commit i push | plan w archiwum z datą wykonania |
 | `/akademia-plugin-cc:kopiuj-styl` | Ogląda wskazaną stronę w przeglądarce i spisuje jej wygląd | plik `design.md` w głównym folderze projektu |
 
 Po nazwie skilla podajesz plik albo opis, np. `/akademia-plugin-cc:zaplanuj docs/poprawki.md`.
 
 W tym repo jest też drugi plugin, `audyt`, który sprawdza aplikację przed publikacją pod kątem bezpieczeństwa i prawa. Opis jest niżej, w sekcji „Plugin audyt (beta)”.
+
+## Zbuduj szybciej: workflow `zbuduj-wf`
+
+Skill `zaplanuj` dzieli kroki planu na grupy: kroki jednej grupy zmieniają różne pliki, więc mogą powstawać jednocześnie. Workflow `zbuduj-wf` to wykorzystuje. Zamiast jednej sesji, która robi krok po kroku, uruchamia osobnego agenta na każdy krok grupy, po każdej grupie odpala testy (i naprawia je, jeśli nie przechodzą), a na końcu wysyła agenta `tester`. Wszystko dzieje się na gałęzi z pola „Gałąź” w planie, więc `main` zostaje nietknięty, dopóki nie uruchomisz `domknij`.
+
+```
+/akademia-plugin-cc:zbuduj-wf
+```
+
+Bez argumentu workflow bierze jedyny plan w `docs/plany/` ze statusem „do zrobienia”. Plan nie może mieć nieodhaczonych punktów w sekcji „Do przygotowania przez operatora”. Workflow nikogo nie pyta w trakcie: gdy czegoś nie da się zrobić dokładnie według planu, wybiera rozwiązanie najbliższe planowi i wpisuje je do sekcji „Odstępstwa”. Przeczytaj ją przed `domknij`.
+
+Agenci budujący pracują na modelu Sonnet, tester na Opusie. Workflow wymaga Claude Code z obsługą workflow (komenda pojawia się na liście poleceń po instalacji pluginu). Skill `zbuduj` zostaje dla prostszych zmian, które chcesz śledzić krok po kroku w jednej rozmowie.
 
 ## Kopiuj styl
 
@@ -73,7 +86,7 @@ Plugin z audytem instalujesz osobno:
 ## Czego potrzebuje projekt
 
 - pliku `CLAUDE.md` z opisem projektu i poleceniem uruchamiającym testy,
-- repozytorium Git połączonego z GitHubem (skill `domknij` robi commit i push),
+- repozytorium Git połączonego z GitHubem (skill `domknij` scala gałąź zmiany z `main`, robi commit i push),
 - folderu `docs/` (skille same założą w nim `pomysly`, `plany` i `archiwum`).
 
 Agent `tester` korzysta z przeglądarki wbudowanej w aplikację desktopową Claude.

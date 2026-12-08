@@ -1,6 +1,6 @@
 # akademia-plugin-cc: od pomysłu do gotowej zmiany
 
-Plugin do Claude Code z kursu „Zbuduj aplikację w Claude Code” (Akademia Automatyzacji). Cztery skille, które prowadzą zmianę w Twoim narzędziu od pomysłu do zapisu na GitHubie, workflow, który buduje plan kilkoma agentami naraz, skill, który kopiuje wygląd wskazanej strony, i agent, który sprawdza wynik w przeglądarce.
+Plugin do Claude Code z kursu „Zbuduj aplikację w Claude Code” (Akademia Automatyzacji). Cztery skille, które prowadzą zmianę w Twoim narzędziu od pomysłu do zapisu na GitHubie, workflow, który buduje plan kilkoma agentami naraz, skill, który domyka sesję i zapisuje kontekst na następną, skill, który kopiuje wygląd wskazanej strony, i agent, który sprawdza wynik w przeglądarce.
 
 | Skill | Co robi | Co zostawia |
 |---|---|---|
@@ -9,6 +9,7 @@ Plugin do Claude Code z kursu „Zbuduj aplikację w Claude Code” (Akademia Au
 | `/akademia-plugin-cc:zbuduj` | Buduje według planu, krok po kroku, z testami i sprawdzeniem przez testera | odhaczone kroki w planie |
 | `/akademia-plugin-cc:zbuduj-wf` | Workflow: buduje ten sam plan grupami, kroki jednej grupy naraz, z testami po każdej grupie i testerem na końcu | odhaczone kroki i odstępstwa w planie, raport |
 | `/akademia-plugin-cc:domknij` | Scala gałąź zmiany z `main`, aktualizuje `CLAUDE.md`, przenosi plan do `docs/archiwum/`, robi commit i push | plan w archiwum z datą wykonania |
+| `/akademia-plugin-cc:koniec-sesji` | Zapisuje to, co ważne z rozmowy, w pliku `_KONTEKST.md` projektu i przygotowuje prompt na start nowej sesji | `_KONTEKST.md` i prompt wznowieniowy w schowku |
 | `/akademia-plugin-cc:kopiuj-styl` | Ogląda wskazaną stronę w przeglądarce i spisuje jej wygląd | plik `design.md` w głównym folderze projektu |
 
 Po nazwie skilla podajesz plik albo opis, np. `/akademia-plugin-cc:zaplanuj docs/poprawki.md`.

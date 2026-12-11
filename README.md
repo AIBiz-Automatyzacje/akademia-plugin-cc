@@ -1,6 +1,6 @@
 # akademia-plugin-cc: od pomysłu do gotowej zmiany
 
-Plugin do Claude Code z kursu „Zbuduj aplikację w Claude Code” (Akademia Automatyzacji). Cztery skille, które prowadzą zmianę w Twoim narzędziu od pomysłu do zapisu na GitHubie, workflow, który buduje plan kilkoma agentami naraz, skill, który domyka sesję i zapisuje kontekst na następną, skill, który kopiuje wygląd wskazanej strony, i agent, który sprawdza wynik w przeglądarce.
+Plugin do Claude Code z kursu „Claude Code od podstaw” (Akademia Automatyzacji). Cztery skille, które prowadzą zmianę w Twoim narzędziu od pomysłu do zapisu na GitHubie, workflow, który buduje plan kilkoma agentami naraz, skill, który domyka sesję i zapisuje kontekst na następną, skill, który kopiuje wygląd wskazanej strony, i agent, który sprawdza wynik w przeglądarce.
 
 | Skill | Co robi | Co zostawia |
 |---|---|---|

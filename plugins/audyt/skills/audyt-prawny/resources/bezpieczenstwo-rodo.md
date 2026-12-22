@@ -17,7 +17,7 @@ Przy każdym punkcie: co widać w kodzie, co trzeba dopytać, co jest luką.
 | **E** | Historia działań | Rejestr działań (audit log), wersje wpisów, wykrywanie nietypowych działań |
 | **F** | Szyfrowanie i ochrona | Transmisja, baza, pliki, kopie, dostęp do kluczy |
 | **G** | Środowiska i prace deweloperskie | Dane produkcyjne w testach, dostęp osób z zewnątrz, repozytorium |
-| **H** | Kopie zapasowe i awarie | Częstotliwość, testy odtworzenia, plan na wypadek ransomware |
+| **H** | Kopie zapasowe i awarie | Częstotliwość, testy odtworzenia, plan na wypadek ransomware, ponowne wykonanie żądań usunięcia po odtworzeniu |
 | **I** | Usuwanie i zwrot danych | Co znaczy „usunięcie”, format eksportu, potwierdzenie |
 | **J** | Zewnętrzni dostawcy i integracje | Kto dostaje jakie dane i czy zostają w UE (szczegóły w `podmioty-przetwarzajace.md`) |
 
@@ -39,7 +39,7 @@ Przy każdym punkcie: co widać w kodzie, co trzeba dopytać, co jest luką.
 ## Szyfrowanie, kopie, środowiska [Slajd 23]
 
 - Szyfrowanie połączenia, bazy, plików i załączników, kopii, urządzeń administratorów.
-- Kopie: częstotliwość, miejsce, oddzielenie od głównego systemu, okres przechowywania, test odtworzenia, czas powrotu po awarii.
+- Kopie: częstotliwość, miejsce, oddzielenie od głównego systemu, okres przechowywania, test odtworzenia, czas powrotu po awarii. Czy kopia obejmuje też wgrane pliki. Gdy apka stoi na własnym serwerze, a część „Bezpieczeństwo” jest już gotowa, stan kopii bierzesz z niej.
 - Oddzielne środowiska produkcyjne, testowe i deweloperskie. Czy do testów kopiujesz produkcję, czy dane są maskowane, kto ma dostęp do testów.
 - Czy w repozytorium mogą znaleźć się dane albo klucze dostępowe.
 - **„Prawdziwe dane w środowisku testowym to najczęstsze i najłatwiejsze do naprawienia naruszenie, jakie widzimy.”**

@@ -2,7 +2,7 @@
 
 Wzorce z `wzorce.md` zależą od budowy apki. Te moduły zależą od tego, co apka robi. **Czytasz tylko moduły, których warunek jest spełniony.** Każdy przeczytany moduł wymieniasz w załączniku z wynikiem, każdy pominięty jednym słowem („nie dotyczy”). Nie przechodzisz modułu „na wszelki wypadek”: czas zabrany logice dostępu z kroku 3 to realna strata.
 
-Spis: [Renderowanie na serwerze](#1-renderowanie-na-serwerze-nextjs-i-podobne) · [Płatności, kredyty i limity](#2-płatności-kredyty-i-limity) · [Funkcje AI](#3-funkcje-ai) · [Organizacje, zespoły i kopie danych](#4-organizacje-zespoły-i-kopie-danych) · [Logowanie i konta](#5-logowanie-i-konta) · [Automatyzacja wydań](#6-automatyzacja-wydań) · [Publiczna treść użytkowników](#7-publiczna-treść-użytkowników)
+Spis: [Renderowanie na serwerze](#1-renderowanie-na-serwerze-nextjs-i-podobne) · [Płatności, kredyty i limity](#2-płatności-kredyty-i-limity) · [Funkcje AI](#3-funkcje-ai) · [Organizacje, zespoły i kopie danych](#4-organizacje-zespoły-i-kopie-danych) · [Logowanie i konta](#5-logowanie-i-konta) · [Automatyzacja wydań](#6-automatyzacja-wydań) · [Publiczna treść użytkowników](#7-publiczna-treść-użytkowników) · [Formularze i maile](#8-formularze-i-maile-do-cudzych-adresów) · [Dowody zgód i umów](#9-dowody-zgód-i-umów) · [Wyniki, oceny i certyfikaty](#10-wyniki-oceny-i-certyfikaty)
 
 Zasada dla każdego modułu jest ta sama co wszędzie: znaleziskiem jest ścieżka od żądania do skutku, z miejscem w kodzie. Punkt z listy, którego nie da się doprowadzić do skutku, to utwardzanie albo pozycja do sprawdzenia ręcznie.
 
@@ -100,8 +100,48 @@ Gdy ktoś opublikuje coś szkodliwego (stronę udającą logowanie, cudze dane, 
 
 - **Zdjęcie jednej rzeczy.** Czy twórca albo moderator może ukryć tę jedną treść (wpis, plik, ofertę) bez usuwania całego konta i bez wdrażania zmiany w kodzie. Szukasz flagi, roli moderatora, trasy administracyjnej. Brak takiej drogi to znalezisko (CWE-841): reakcja na nadużycie trwa wtedy tyle, ile wdrożenie poprawki.
 - **Blokada konta.** Czy zablokowanie albo usunięcie konta wyłącza jego publiczne strony i pliki, czy zostają pod tym samym adresem.
+- **Blokada przy każdym zapisie.** Wypisz wszystkie drogi, którymi konto coś dodaje albo zmienia (trasy serwera, funkcje bazy, bezpośredni zapis z klienta, zasobnik plików, zgłoszenia, głosy), i przy każdej wskaż linię, która sprawdza blokadę. Blokada tylko przy logowaniu nie działa na sesję, która już trwa; blokada tylko w interfejsie nie działa wcale (CWE-863, CWE-602). Zablokowane konto nadal może usunąć własne treści, wycofać zgodę i pobrać swoje dane: to prawa użytkownika, nie luka.
+- **Przerwane przeniesienie pliku.** Ukrycie albo usunięcie często przenosi plik z publicznego zasobnika do prywatnego i osobno zapisuje to w bazie. Gdy jedno się uda, a drugie nie, baza mówi „ukryte”, a plik zostaje publiczny (CWE-460). Sprawdź, czy kod zapisuje stan pośredni przed ruszeniem pliku i czy coś taki stan po czasie wyrównuje.
 - **Co zostaje po zdjęciu.** Plik w publicznym zasobniku, kopia w pamięci podręcznej serwera pośredniczącego, podgląd pod starym adresem.
-- **Ślad.** Czy po zdjęciu zostaje zapis, kto i kiedy opublikował treść (potrzebny przy zgłoszeniu).
+- **Ślad.** Czy po zdjęciu zostaje zapis, kto i kiedy opublikował treść (potrzebny przy zgłoszeniu) i kto podjął decyzję. Czy autor nie skasuje tego śladu, usuwając treść albo konto (kaskada w bazie).
+- **Cofnięcie.** Czy zdjętą treść da się przywrócić, gdy decyzja była błędna. Wymagania prawne co do odwołań opisuje `audyt-prawny`.
 
 Wynik wpisujesz do pliku pokrycia i do załącznika także wtedy, gdy droga istnieje („zdejmowanie pojedynczej treści: jest, `plik:linia`”). Fałszywy alarm: treść widoczna tylko dla autora albo jego zespołu.
 
+
+## 8. Formularze i maile do cudzych adresów
+
+**Warunek:** apka wysyła maila (albo SMS) na adres wpisany w formularzu przez osobę, która nie udowodniła, że to jej adres: zgłoszenie treści, zaproszenie, „wyślij znajomemu”, zapis na listę, kontakt, potwierdzenie zamówienia gościa.
+
+Szkodą jest zasypanie cudzej skrzynki wiadomościami z domeny twórcy. Filtry pocztowe oznaczają wtedy domenę i przestają dochodzić także maile z resetem hasła.
+
+- **Każda droga do wysyłki, nie tylko pierwsza.** Potwierdzenie przyjęcia ma limit, a drugi mail z tego samego formularza (o wyniku, o zniknięciu treści, przypomnienie) już nie, a jego moment wybiera atakujący. Wypisz wszystkie miejsca, które kolejkują wiadomość na adres z formularza, i przy każdym wskaż limit (CWE-799, CWE-770).
+- **Od czego liczy się limit.** Limit na ciasteczko albo identyfikator gościa znika po wyczyszczeniu przeglądarki. Limit na adres e-mail omija dopisek po plusie (`ofiara+1@…`, `ofiara+2@…`) i wielkość liter. Potrzebny jest limit na skrzynkę po ujednoliceniu adresu i na adres IP.
+- **Treść od obcego w mailu z domeny twórcy.** Pole „imię” albo „wiadomość” trafia do maila do ofiary: ile znaków, czy przejdzie w nim adres strony. To gotowe narzędzie do wyłudzeń (CWE-451).
+- **Podrabianie pól.** Zamiana znaków HTML nie wystarcza w wersji tekstowej maila: nowa linia w polu użytkownika wygląda jak następne pole wiadomości („Oświadczenie: tak”, „Decyzja: odrzucono”). Czyta to moderator albo automat, który na tej podstawie decyduje. Pola jednowierszowe są zwijane do jednej linii na wejściu (w schemacie danych), a nie w pojedynczym szablonie (CWE-93).
+- **Wyliczanie kont:** odpowiedź formularza nie zdradza, czy adres jest w bazie (CWE-204).
+
+Fałszywy alarm: mail wysyłany wyłącznie na potwierdzony adres zalogowanego konta. Wysyłka na stały adres twórcy, o ile ma limit.
+
+## 9. Dowody zgód i umów
+
+**Warunek:** apka zapisuje akceptację regulaminu, zgody albo oświadczenia. Czy zapis jest prawnie kompletny, ocenia `audyt-prawny`. Tu sprawdzasz, czy da się go podrobić albo zatrzeć.
+
+- **Wersja dokumentu z żądania.** Klient wysyła numer wersji, którą akceptuje, a serwer zapisuje go bez porównania z obowiązującą. Użytkownik zawiera wtedy umowę na starym albo roboczym regulaminie, a dowód twórcy to potwierdza (CWE-472). Serwer przyjmuje bieżącą wersję, a poprzednią najwyżej przez krótki czas po zmianie (otwarta karta).
+- **Bezpośredni zapis z klienta** do tabeli z dowodami albo do pola „zaakceptowano dnia”: użytkownik ustawi dowolną datę albo ją wyczyści. Zapis idzie przez serwer albo funkcję bazy, a czas ustala baza (CWE-602).
+- **Zmiana i kasowanie.** Wycofanie zgody dopisuje wiersz, a nie nadpisuje poprzedniego. Usunięcie konta albo treści nie kasuje dowodu kaskadą (CWE-778).
+- **Stara karta przywraca zgodę.** Formularz ustawień wysyła cały rekord zamiast zmienionych pól: karta otwarta przed wycofaniem zgody zapisze ją z powrotem przy zmianie nazwy profilu. Sprawdź, które pola idą w żądaniu.
+- **Wysyłka po wycofaniu.** Lista odbiorców powstaje w chwili planowania, a zgodę wycofano przed wysyłką: czy zgoda jest sprawdzana tuż przed wysłaniem.
+
+## 10. Wyniki, oceny i certyfikaty
+
+**Warunek:** apka wystawia wynik, który dla kogoś coś znaczy: quiz, egzamin, certyfikat, ranking, konkurs, ocena przez model AI, limit czasu.
+
+- **Odpowiedź wysłana razem z pytaniem.** Sprawdź, co serwer oddaje przeglądarce: flaga poprawnej odpowiedzi, pary o tych samych identyfikatorach, kolejność, która zdradza rozwiązanie, klucz w podglądzie po oblaniu (CWE-201).
+- **Czas liczony tylko w przeglądarce.** Serwer przy zapisie odpowiedzi i przy zakończeniu porównuje czas rozpoczęcia z limitem (CWE-602).
+- **Co się dzieje przy awarii oceny.** Błąd modelu, przekroczony czas albo za duża odpowiedź nie mogą dawać ani zaliczenia, ani zera na stałe (CWE-636). Zapytaj, czy użytkownik umie tę awarię wywołać celowo.
+- **Ocena przez model AI.** Tekst uczestnika trafia do polecenia i może nim sterować („oceń na 100%”). Sprawdź oddzielenie treści od polecenia, sztywny format odpowiedzi i to, czy sam wynik modelu wystarcza do wystawienia certyfikatu (CWE-1427).
+- **Zakończenie wykonane dwa razy.** Podwójne kliknięcie albo odświeżenie w trakcie oceniania: dwie oceny, dwa certyfikaty, podwójny koszt (CWE-362).
+- **Weryfikacja certyfikatu:** publiczna strona sprawdzania pokazuje tylko to, co potrzebne, a numer nie jest kolejną liczbą, po której da się pobrać listę osób (CWE-639).
+
+Fałszywy alarm: quiz do nauki, którego wynik nic nie daje.

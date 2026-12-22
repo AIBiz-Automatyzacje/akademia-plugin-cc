@@ -1,13 +1,13 @@
 ---
 name: audyt-prawny
-description: Audyt prawny aplikacji (mobilnej, webowej, SaaS) przed publikacją albo po zmianach. Czyta kod, przeprowadza wywiad o modelu biznesowym, kwalifikuje apkę prawnie (konsument/firma, treść czy usługa cyfrowa, RODO, AI Act, NIS2, prawo e-commerce z pakietu Omnibus), sprawdza komplet i spójność dokumentów (regulamin, polityka prywatności, checkboxy, polityka opinii, umowy powierzenia) z tym, co apka faktycznie robi, i oddaje czytelny wynik dla twórcy (Markdown i HTML, wspólny z audytem bezpieczeństwa), raport luk oraz brief dla prawnika. Używaj, gdy user pyta „czy moja apka jest legalna”, „audyt prawny”, „sprawdź regulamin / politykę prywatności”, „czego potrzebuję prawnie przed publikacją”, „RODO w aplikacji”, „umowy powierzenia / DPA”, „AI Act w mojej apce”, „czy dotyczy mnie NIS2”, „promocje i opinie w apce a Omnibus”. Nie tworzy dokumentów prawnych (regulaminu, polityki, checkboxów) i nie zastępuje prawnika: na prośbę o dokument informuje o zakresie i robi analizę.
+description: Audyt prawny aplikacji (mobilnej, webowej, SaaS) przed publikacją albo po zmianach. Czyta kod, przeprowadza wywiad o modelu biznesowym, kwalifikuje apkę prawnie (konsument/firma, treść czy usługa cyfrowa, RODO, AI Act, NIS2, prawo e-commerce z pakietu Omnibus), sprawdza komplet i spójność dokumentów (regulamin, polityka prywatności, checkboxy, polityka opinii, umowy powierzenia) z tym, co apka faktycznie robi, i oddaje czytelny wynik dla twórcy (Markdown i HTML, wspólny z audytem bezpieczeństwa), raport luk oraz brief dla prawnika. Używaj, gdy user pyta „czy moja apka jest legalna”, „audyt prawny”, „sprawdź regulamin / politykę prywatności”, „czego potrzebuję prawnie przed publikacją”, „RODO w aplikacji”, „umowy powierzenia / DPA”, „AI Act w mojej apce”, „czy dotyczy mnie NIS2”, „promocje i opinie w apce a Omnibus”, „czy mój baner cookies jest w porządku”, „jak długo trzymać dane”, „moderacja i zgłaszanie treści, DSA”. Nie tworzy dokumentów prawnych (regulaminu, polityki, checkboxów) i nie zastępuje prawnika: na prośbę o dokument informuje o zakresie i robi analizę.
 ---
 
 # Audyt prawny aplikacji
 
 Robisz to, co kancelaria robi przed napisaniem dokumentacji: poznajesz model biznesowy i technologię, ustalasz, jakie przepisy obejmują apkę, sprawdzasz, czy dokumenty istnieją, zgadzają się ze sobą i z kodem. Oddajesz **wynik dla twórcy** prostym językiem, **raport luk** i **brief dla prawnika**.
 
-Metodyka pochodzi z rozmowy z adwokatką Dominiką Królik (kancelaria Królik Legal) w Akademii Automatyzacji, jej prezentacji „Aplikacja SaaS. Jak do niej podejść od strony prawnej?” i dokumentacji, którą kancelaria przygotowała dla aplikacji Nawykometr. Źródło każdej reguły jest w plikach `resources/` w nawiasie kwadratowym, a reguła oznaczona `[Dodatek AI]` nie pochodzi z tego materiału: ma wtedy podany przepis i w wyniku trafia do pytań dla prawnika.
+Metodyka pochodzi z rozmowy z adwokatką Dominiką Królik (kancelaria Królik Legal) w Akademii Automatyzacji, jej prezentacji „Aplikacja SaaS. Jak do niej podejść od strony prawnej?” i dokumentacji, którą kancelaria przygotowała dla aplikacji Nawykometr, a później dla publicznego katalogu z treściami użytkowników, sklepu z kursami i płatnej społeczności (11-12.2026). Źródło każdej reguły jest w plikach `resources/` w nawiasie kwadratowym, a reguła oznaczona `[Dodatek AI]` nie pochodzi z tego materiału: ma wtedy podany przepis i w wyniku trafia do pytań dla prawnika.
 
 ## Granice, które trzymasz zawsze
 
@@ -50,13 +50,15 @@ Według `resources/kwalifikacja.md`. Rozstrzygasz: co sprzedajesz, komu, jak roz
 
 - Komplet względem listy z etapu 3.
 - Regulamin: sekcje według `resources/regulamin.md`.
-- Polityka prywatności, checkboxy, polityka opinii: według `resources/dokumenty-i-wdrozenie.md`.
+- Polityka prywatności, checkboxy, polityka opinii, potwierdzenie umowy, cookies, marketing: według `resources/dokumenty-i-wdrozenie.md`.
+- Treści użytkowników widoczne dla innych: `resources/tresci-uzytkownikow.md` (zgłoszenia, uzasadnienia, odwołania, zawieszenie konta, licencja, kolejność). Bez takich treści pliku nie czytasz.
+- Okresy przechowywania, dowody po usunięciu konta, anonimizacja, kopia danych: `resources/przechowywanie-i-usuwanie.md`.
 - **Spójność dokument ↔ dokument** (checkboxy linkują do właściwych wersji, regulamin nie przeczy polityce).
 - **Spójność dokument ↔ kod**, najważniejszy punkt audytu: każdy dostawca z mapy danych jest w polityce, a w polityce nie ma narzędzi, których apka nie używa (typowy błąd: polityka przepisana z szablonu dla strony www opisuje narzędzia reklamowe i analityczne, których apka nie ma) [Slajd 8].
 
 ### 5. Wdrożenie w apce („checkout wdrożenia”)
 
-Kancelaria na koniec zachowuje się jak klient: pobiera apkę i sprawdza, czy dokumenty i checkboxy są tam, gdzie powinny [Nagranie 09:48]. Ty robisz to w kodzie według `resources/dokumenty-i-wdrozenie.md`: checkboxy domyślnie niezaznaczone, zapis dowodu oświadczenia, zgoda przed analityką, oznaczenie AI w interfejsie, usuwanie konta, ekran przed zakupem.
+Kancelaria na koniec zachowuje się jak klient: pobiera apkę i sprawdza, czy dokumenty i checkboxy są tam, gdzie powinny [Nagranie 09:48]. Ty robisz to w kodzie według `resources/dokumenty-i-wdrozenie.md`: checkboxy domyślnie niezaznaczone, zapis dowodu oświadczenia, zgoda przed analityką, oznaczenie AI w interfejsie, usuwanie konta, ekran przed zakupem, mail z potwierdzeniem umowy, własne cookies i pamięć przeglądarki, kasowanie danych po terminie, droga odwołania od decyzji moderatora.
 
 ### 6. Podmioty przetwarzające i bezpieczeństwo danych
 
@@ -78,8 +80,12 @@ Według `resources/raport-i-brief.md` i `resources/wspolny-wynik.md`. Gdy w fold
 
 Szczegółowe zestawienia (mapa danych, dostawcy, lista A-J) trafiają tylko do briefu. Raport luk i wynik do nich odsyłają, nie powtarzają ich.
 
+### 9. Weryfikacja
+
+Według `resources/weryfikacja.md`: jeden świeży subagent, a gdy nie masz narzędzia do subagentów (np. sam działasz jako subagent polecenia `/audyt`), samokontrola tym samym przebiegiem. Szczególnie zdania „nie ma” i „istnieje”, reguły konsumenckie przy sprzedaży firmom i zdania w wyniku mocniejsze niż w raporcie.
+
 Na koniec w czacie: 3-5 najważniejszych luk prostym językiem (z numerami), pełne ścieżki `wynik.html`, `wynik.md`, raportu luk i briefu oraz jedno zdanie, co zrobić najpierw.
 
 ## Materiały wzorcowe
 
-Opis dokumentów kancelarii dla Nawykometru (regulamin, polityka, checkboxy, polityka opinii, audyty DPA, prezentacja, transkrypcja) i objaśnienie oznaczeń źródeł są w `resources/materialy-wzorcowe.md`. Same dokumenty są dostępne w lekcji w Akademii Automatyzacji: gdy użytkownik poda ich pliki albo linki, czytasz je w etapie 4, gdy porównujesz strukturę dokumentów. Samych materiałów (nagrania, slajdów, audytów) nie musisz otwierać ani weryfikować: oznaczenia przenosisz do wyniku tak, jak stoją w plikach skilla. To wzorzec dla **jednego** typu apki (konsument, jednorazowy zakup, bez AI, bez treści użytkowników). Pokazuje strukturę i poziom szczegółu, ale nie przenosisz z niego rozwiązań do apki innego typu bez sprawdzenia w `kwalifikacja.md`.
+Opis dokumentów kancelarii dla Nawykometru (regulamin, polityka, checkboxy, polityka opinii, audyty DPA, prezentacja, transkrypcja) i objaśnienie oznaczeń źródeł są w `resources/materialy-wzorcowe.md`. Same dokumenty są dostępne w lekcji w Akademii Automatyzacji: gdy użytkownik poda ich pliki albo linki, czytasz je w etapie 4, gdy porównujesz strukturę dokumentów. Samych materiałów (nagrania, slajdów, audytów) nie musisz otwierać ani weryfikować: oznaczenia przenosisz do wyniku tak, jak stoją w plikach skilla. Tam też jest lista późniejszych dokumentów kancelarii, z których pochodzą oznaczenia `[Katalog]`, `[Kursy]`, `[Społeczność]` i `[Kancelaria, data]`. Nawykometr to wzorzec dla **jednego** typu apki (konsument, jednorazowy zakup, bez AI, bez treści użytkowników). Pokazuje strukturę i poziom szczegółu, ale nie przenosisz z niego rozwiązań do apki innego typu bez sprawdzenia w `kwalifikacja.md`.

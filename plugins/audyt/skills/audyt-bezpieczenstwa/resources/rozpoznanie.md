@@ -28,7 +28,9 @@ Do tego zanotuj, bo zmieniają zakres sprawdzeń:
 - **Organizacje i zespoły:** tabele członkostwa, role w ramach grupy, udostępnianie, eksport, kosz.
 - **Automatyzacja wydań:** `.github/workflows/`, inne pliki CI, Terraform.
 - **Pliki od użytkowników:** przesyłanie, zasobniki, publiczne adresy.
-- **Poczta i powiadomienia:** dostawca, szablony z danymi użytkownika.
+- **Poczta i powiadomienia:** dostawca, szablony z danymi użytkownika, formularze, po których apka wysyła mail na adres wpisany przez kogoś z zewnątrz.
+- **Dowody i dokumenty:** zapis akceptacji regulaminu, zgód i oświadczeń, wersje dokumentów.
+- **Wyniki i oceny:** quizy, egzaminy, certyfikaty, rankingi, limity czasu.
 - **Zadania w tle:** kolejki, cron, skrypty migracyjne i seedy.
 - **Hosting statyczny i nagłówki:** `vercel.json`, `netlify.toml`, `_headers`, `firebase.json`, konfiguracja serwera pośredniczącego. Tam ustawia się nagłówki bezpieczeństwa.
 - **Podział na klienta i serwer:** które katalogi trafiają do paczki klienta. To rozstrzyga, czy zmienna albo klucz są publiczne.
@@ -47,7 +49,7 @@ Krótka, do wklejenia do raportu:
 - Z zewnątrz osiągalne: [adresy, funkcje, webhooki, porty]
 - Płatne usługi wywoływane przez apkę: [lista]
 - Wzorce: [A, B, C, D, E]
-- Moduły funkcji: [renderowanie na serwerze / płatności i limity / funkcje AI / organizacje i kopie danych / logowanie i konta / automatyzacja wydań]
+- Moduły funkcji: [renderowanie na serwerze / płatności i limity / funkcje AI / organizacje i kopie danych / logowanie i konta / automatyzacja wydań / publiczna treść użytkowników / formularze i maile / dowody zgód i umów / wyniki, oceny i certyfikaty]
 - Najcenniejsze w tej apce: [dane, pieniądze, klucz płatnej usługi, reputacja domeny: jedno zdanie]
 ```
 

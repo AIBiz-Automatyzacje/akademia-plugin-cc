@@ -90,7 +90,10 @@ Krótkie noty do najczęstszych narzędzi: gdzie patrzeć w repo, czego w repo n
 
 - Docker publikuje porty kontenerów z pominięciem reguł zapory ufw. Dokumentacja Dockera: pakiety są kierowane, zanim zadziałają reguły zapory. Usługę wewnętrzną chroni brak publikacji portu, publikacja na `127.0.0.1` albo zapora u dostawcy serwera.
 - Coolify: serwer potrzebuje otwartych portów 22, 80 i 443. Porty panelu (8000, 6001, 6002) można zamknąć, gdy panel działa pod domeną. Publiczne mapowanie portu bazy ma być ograniczone do znanych adresów. Dokumentacja Coolify odradza poleganie na samym ufw.
-- W repo: pliki compose, `Dockerfile`, konfiguracja serwera pośredniczącego. Poza repo: zapora, logowanie do serwera, zmienne ustawione w panelu, kopie zapasowe.
+- W repo: pliki compose, `Dockerfile`, konfiguracja serwera pośredniczącego. Poza repo: zapora, logowanie do serwera, zmienne ustawione w panelu, kopie zapasowe. Odczyt przez SSH: `wlasny-serwer.md`.
+- Klucz API Coolify ma zakresy (`read`, `write`, `deploy`, `read:sensitive`): do publikowania z GitHuba wystarcza `deploy`. Klucz API omija drugi składnik logowania.
+- Coolify trzyma hasła zaszyfrowane kluczem `APP_KEY`, a n8n własnym kluczem szyfrowania. Kopia bazy bez tego klucza odtwarza się z nieczytelnymi hasłami.
+- Limit liczby kopii w Coolify działa na każdy magazyn osobno. Po usunięciu domeny aplikacji etykiety Traefika mogą zostać: wejście sprawdza się próbą.
 - Dokumentacja: https://docs.docker.com/engine/network/packet-filtering-firewalls/ · https://coolify.io/docs/knowledge-base/server/firewall
 
 ## Expo i React Native (wzorzec E)

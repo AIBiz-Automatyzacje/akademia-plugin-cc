@@ -94,15 +94,15 @@ Tylko metoda GET, tylko trasy, które niczego nie zmieniają i nic nie kosztują
 
 Tylko gdy repo albo użytkownik wskazuje, że to jego własny serwer (VPS), a nie platforma współdzielona. Na platformach typu Vercel, Netlify czy hostowana baza ten punkt pomijasz: to nie jego maszyna.
 
-Krótka lista portów usług, które nie powinny być widoczne z internetu: 5432 (PostgreSQL), 3306 (MySQL), 27017 (MongoDB), 6379 (Redis), 9200 (Elasticsearch), 5678, 8000, 8080, 9000, 6001, 6002 (panele i narzędzia).
+Krótka lista portów usług, które nie powinny być widoczne z internetu: 5432 i 5433 (PostgreSQL), 3306 (MySQL), 27017 (MongoDB), 6379 (Redis), 9200 (Elasticsearch), 2375 (Docker bez logowania), 5678, 8000, 8080, 9000, 6001, 6002 (panele i narzędzia). Do tego porty, które pliki compose z repo publikują na zewnątrz. Gdy host ma też adres IPv6 (`dig +short AAAA <host>`), sprawdzasz oba adresy: reguły zapory bywają ustawione tylko dla jednego.
 
 ```bash
-python3 -c "import socket,sys; s=socket.socket(); s.settimeout(3); print('otwarty' if s.connect_ex((sys.argv[1], int(sys.argv[2])))==0 else 'zamknięty')" <host> <port>
+python3 -c "import socket,sys; s=socket.socket(socket.AF_INET6 if ':' in sys.argv[1] else socket.AF_INET); s.settimeout(3); print('otwarty' if s.connect_ex((sys.argv[1], int(sys.argv[2])))==0 else 'zamknięty')" <adres-IP> <port>
 ```
 
 Zawsze z limitem czasu: port odfiltrowany przez zaporę nie odpowiada wcale i komenda bez limitu wisi.
 
-Otwarty port bazy albo pamięci podręcznej to znalezisko wysokie samo w sobie: usługa jest wystawiona tam, gdzie nie powinna, i każdy może zgadywać hasło. Z hasłem domyślnym z repo krytyczne. Hasła nie sprawdzasz. Otwarty port panelu to pozycja do weryfikacji: czy panel wymaga logowania.
+Otwarty port bazy albo pamięci podręcznej to znalezisko wysokie samo w sobie: usługa jest wystawiona tam, gdzie nie powinna, i każdy może zgadywać hasło. Z hasłem domyślnym z repo krytyczne. Hasła nie sprawdzasz. Otwarty port panelu to pozycja do weryfikacji: czy panel wymaga logowania. Otwarty port 2375 oddaje cały serwer bez hasła: krytyczna.
 
 ## Poczta i DNS
 
@@ -175,7 +175,8 @@ Przy bazie z regułami w repo sprawdź, czy produkcja ma te same migracje. Dla S
   Lista alertów o sekretach bez `hide_secret=true` i bez `--jq` zwraca pełne wartości kluczy: w tej postaci jej nie uruchamiasz.
 - **Baza hostowana:** doradca bezpieczeństwa na produkcji (`skanery.md`), ustawienia logowania (dozwolone adresy przekierowań, potwierdzanie adresu e-mail, wymagania haseł), kto ma dostęp do projektu.
 - **Platforma wdrożeniowa** (Vercel, Netlify, Coolify, Fly, Railway, Cloudflare i podobne): nazwy zmiennych środowiska na produkcji, flagi debugowania, czy wersje podglądowe są publiczne, podpięte domeny.
-- **Własny serwer** (gdy dostęp SSH jest skonfigurowany na komputerze twórcy, tylko host, który repo wskazuje jako serwer tej apki; zapowiedziane w kroku 2): stan zapory, porty nasłuchujące na wszystkich adresach, czy logowanie hasłem i logowanie na konto root są wyłączone, czy system ma zaległe aktualizacje bezpieczeństwa. Same komendy odczytu, bez zmian konfiguracji, zawsze z `ssh -o BatchMode=yes -o ConnectTimeout=5`: bez tego komenda potrafi zawisnąć na pytaniu o hasło.
+- **Funkcje wdrożone u dostawcy, których nie ma w repo.** Usunięcie funkcji z repo nie usuwa jej z serwerów dostawcy: stara wersja bez sprawdzenia logowania nadal odpowiada pod swoim adresem. Porównujesz listę wdrożonych funkcji (np. `supabase functions list --project-ref <id>`) z katalogiem w repo. Funkcja obecna tylko u dostawcy to znalezisko, gdy historia gita pokazuje, że nie sprawdzała logowania (CWE-306), a w pozostałych przypadkach pozycja do potwierdzenia.
+- **Własny serwer** (gdy dostęp SSH jest skonfigurowany na komputerze twórcy, tylko host, który repo wskazuje jako serwer tej apki; zapowiedziane w kroku 2): cały plik `wlasny-serwer.md` ze skryptem odczytu. Obejmuje wejście na serwer, sekrety na dysku, bazy i panele, kopie zapasowe, aktualizacje i zapomniane usługi. Same komendy odczytu, bez zmian konfiguracji, zawsze z `ssh -o BatchMode=yes -o ConnectTimeout=5`: bez tego komenda potrafi zawisnąć na pytaniu o hasło.
 - **Kto ma dostęp administracyjny:** listy członków i współpracowników tam, gdzie narzędzie je pokazuje. Czego nie widać, wpisujesz do „Do sprawdzenia ręcznie”.
 
 ## W raporcie

@@ -9,14 +9,33 @@ Każda integracja to kolejny podmiot przetwarzający [Slajd 24]. Twórca apki ni
 1. **Jakie dokładnie dane tam trafiają?** Z kodu, nie z deklaracji. Przy monitoringu błędów i analityce sprawdź konfigurację SDK.
 2. **Czy mogą tam trafić dane wrażliwe?** (np. z komunikatów błędów, nagrywania sesji, wolnych pól tekstowych)
 3. **Jaka jest rola dostawcy?** Podmiot przetwarzający (procesor) czy odrębny administrator. U tego samego dostawcy rola może być różna dla różnych produktów: np. Google Ads i Google Analytics wymagają odrębnej kwalifikacji, a usługa AI musi być na liście usług objętych umową [Audyt DPA Google, pkt 4].
+   Jedna firma bywa procesorem i administratorem naraz w tej samej usłudze: ochrona przed botami działa na zlecenie twórcy, a dostawca uczy na tych sygnałach własny system [Katalog, polityka § 4]. Logowanie przez Google, GitHub czy Facebooka: dostawca jest odrębnym administratorem swojego konta.
 4. **Czy umowa powierzenia (DPA) jest zawarta i jest na to dowód?** Część dostawców wymaga osobnego przystąpienia, samo korzystanie z usługi nie wystarcza (np. Sentry) [Audyt DPA Sentry, pkt 7]. Akceptacja kliknięciem jest w porządku, jeśli zachowasz datę i treść, najlepiej w PDF [Nagranie 48:06].
-5. **Gdzie są dane?** Konkretne państwo UE, nie ogólny „region Europe”. Region UE nie wyklucza dostępu z USA ani dalszych transferów, więc transfery poza EOG trzeba udokumentować [Audyt DPA Supabase, pkt 4-5; Audyt DPA Sentry, pkt 7].
-6. **Czy dostawca korzysta z dalszych podwykonawców i czy zapisałeś się na powiadomienia o zmianach ich listy?** Termin na sprzeciw bywa krótki (np. 5 dni) [Audyt DPA Supabase, pkt 6].
-7. **Czy da się go skonfigurować tak, żeby danych nie dostawał albo dostawał mniej?** [Slajd 24]
-8. **Czy usuwa dane po zakończeniu współpracy i w jakim terminie** (także z kopii i logów)? [Slajd 24, Audyty DPA]
-9. **Czy dostawca może używać danych do własnych celów** (dane zagregowane, „dodatkowe wykorzystanie”)? To trzeba odnotować [Audyt DPA Sentry pkt 3.14, Supabase pkt 6].
+5. **Z którą spółką jest umowa?** Pełna nazwa i kraj z panelu albo faktury, a nie marka. Bywa inna, niż się wydaje: przy bazie w regionie UE umowa może być ze spółką z Singapuru [Katalog, komentarz do transferów]. Od niej zależy cały opis transferu.
+6. **Gdzie są dane?** Konkretne państwo UE, nie ogólny „region Europe”. Region UE nie wyklucza dostępu z USA ani dalszych transferów, więc transfery poza EOG trzeba udokumentować [Audyt DPA Supabase, pkt 4-5; Audyt DPA Sentry, pkt 7].
+7. **Czy dostawca korzysta z dalszych podwykonawców i czy zapisałeś się na powiadomienia o zmianach ich listy?** Termin na sprzeciw bywa krótki (np. 5 dni) [Audyt DPA Supabase, pkt 6].
+8. **Czy da się go skonfigurować tak, żeby danych nie dostawał albo dostawał mniej?** [Slajd 24]
+9. **Czy usuwa dane po zakończeniu współpracy i w jakim terminie** (także z kopii i logów)? [Slajd 24, Audyty DPA]
+10. **Czy dostawca może używać danych do własnych celów** (dane zagregowane, „dodatkowe wykorzystanie”)? To trzeba odnotować [Audyt DPA Sentry pkt 3.14, Supabase pkt 6].
 
 Ograniczenia odpowiedzialności w regulaminie dostawcy mają znaczenie biznesowe, ale same w sobie nie są niezgodnością z art. 28 RODO [Audyty DPA Google, Sentry, Supabase].
+
+## Transfer poza EOG: osobno dla każdego odbiorcy
+
+Dla każdego dostawcy spoza EOG albo z dostępem spoza EOG zapisz: państwo → jaki dostęp (wysyłka, wsparcie zdalne, globalna sieć) → mechanizm (decyzja o adekwatności, DPF, standardowe klauzule z modułem) → dokument, z którego to wiadomo [Katalog, polityka § 5; Wzór polityki, rozdz. 5].
+
+- Jedno zdanie „dostawcy stosują DPF albo klauzule” dla wszystkich naraz to luka.
+- Certyfikat DPF sprawdza się dla konkretnej spółki i usługi, z datą.
+- Klauzule, które wymagają uzupełnienia i podpisu, niczego nie dają, dopóki nikt ich nie podpisał.
+- Wybór regionu UE zmniejsza zakres danych, ale nie zastępuje mechanizmu.
+
+## Reklamy i współadministrowanie
+
+- **Piksel Meta:** twórca i Meta współadministrują zbieraniem i przekazywaniem danych. Polityka mówi, kto za co odpowiada, i podaje, gdzie jest treść uzgodnienia (Controller Addendum) [Katalog, polityka § 8]. Prośby osób i pisma urzędu w sprawie tych danych przekazuje się Mecie w krótkim terminie z uzgodnienia: czy twórca o tym wie.
+- Polityka i panel zgód wymieniają te same cele: pomiar, grupy odbiorców, ponowne kierowanie reklam. Czego piksel nie robi (wyłączone dopasowanie, brak wysyłki z serwera), też da się napisać, o ile to prawda.
+- Ten sam piksel w kilku serwisach łączy zdarzenia: opisane w polityce każdego z nich.
+- **Wysyłka z serwera** (Conversions API, webhook koszyka, automatyzacja): brak wyboru, odmowa, wycofanie i błąd odczytu zgody blokują wysyłkę. Zdarzenie z dopiskiem „brak zgody” nadal jest wysyłką. Integracja reklamowa, której nie da się sprawdzić, zostaje wyłączona do czasu potwierdzenia [Instrukcja cookies, rozdz. 10].
+- Zahaszowany e-mail albo telefon wysłany do dopasowania odbiorców to nadal dane osobowe.
 
 ## Ustawienia techniczne z audytów kancelarii
 
@@ -53,4 +72,4 @@ Konkretne zalecenia z audytów dla Nawykometru (stan na 08.2026). Sprawdź w kod
 
 ## Wynik etapu
 
-Tabela: dostawca → rola → dane → region → DPA (jest z dowodem / jest bez dowodu / brak / nie wiadomo) → konfiguracja (OK / do poprawy z plikiem i linią) → w polityce prywatności (tak / nie / opis niezgodny).
+Tabela: dostawca (pełna nazwa spółki, kraj) → rola → dane → region → transfer i mechanizm → DPA (jest z dowodem / jest bez dowodu / brak / nie wiadomo) → konfiguracja (OK / do poprawy z plikiem i linią) → w polityce prywatności (tak / nie / opis niezgodny).

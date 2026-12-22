@@ -19,6 +19,8 @@ Zawiera tylko luki i ich naprawy, z miejscem i źródłem. Wszystko, co jest tł
 
 > Narzędzie wspierające, nie porada prawna. Raport wskazuje braki i niespójności do omówienia z prawnikiem. Tło (model, mapa danych, dostawcy) jest w briefie dla prawnika: [ścieżka]. Wersja dla twórcy: `docs/audyt/wynik.md`.
 
+Weryfikacja: [niezależna, data, potwierdzone n, zawężone n, obalone n, poprawione zdania n / samokontrola autora].
+
 ## Najważniejsze
 [3-5 luk o najwyższym priorytecie, po jednym zdaniu: co i co zrobić]
 
@@ -40,15 +42,18 @@ Zawiera tylko luki i ich naprawy, z miejscem i źródłem. Wszystko, co jest tł
 
 ## Czego audyt nie sprawdził
 [jedna linia na pozycję]
+
+## Sprawdzone i odrzucone
+[jedna linia na zarzut, który się nie potwierdził, z dowodem]
 ```
 
 **Numeracja:** luki mają jedną ciągłą numerację `P1`, `P2`, `P3`… przez cały raport, w kolejności priorytetów. Ten sam numer i tytuł stoi w wyniku. Nowy audyt numeruje od nowa według priorytetów, także gdy w folderze leży poprzedni raport.
 
-**Długość:** każda luka krytyczna i ważna ma najwyżej 3 zdania. Rozjazd dokumentu z kodem opisujesz jako lukę („polityka mówi X, kod robi Y, plik:linia”), bez osobnej tabeli. Jeśli luk ważnych jest więcej niż ok. 10, przenieś do „Do uporządkowania” te, które nie zmieniają praw użytkownika ani ryzyka sporu (opisowe, redakcyjne).
+**Długość:** każda luka krytyczna i ważna ma najwyżej 3 zdania. Rozjazd dokumentu z kodem opisujesz jako lukę („polityka mówi X, kod robi Y, plik:linia”), bez osobnej tabeli. **Celujesz w najwyżej 10 luk ważnych.** Priorytetu nie obniżasz dla samej liczby: twórca i tak widzi w wyniku najwyżej 8 pełnych kart. Najpierw łączysz luki o tej samej przyczynie albo naprawie, potem przenosisz do „Do uporządkowania” te, które nie zmieniają praw użytkownika ani ryzyka sporu. Długa lista równych sobie punktów nie mówi twórcy, od czego zacząć. Szczegóły, które przydadzą się prawnikowi, a nie twórcy, idą do briefu.
 
 **Priorytety:**
-- **Krytyczne:** brak regulaminu albo polityki, akceptacja niewiążąca (checkboxy), brak checkboxa odstąpienia przy konsumentach, analityka przed zgodą, dostawca z danymi bez umowy powierzenia, dane wrażliwe bez podstawy, pieniądze między stronami bez operatora, funkcja AI bez oznaczenia, prawdziwe dane w środowisku testowym.
-- **Ważne:** polityka niezgodna z kodem, brak momentu zawarcia umowy, brak prawa do zmiany regulaminu, brak zasad dla danych po zakończeniu umowy, brak zapisu dowodu oświadczeń, brak historii działań, obniżka bez najniższej ceny z 30 dni albo z ceną „przed”, po której produkt nie był sprzedawany, opinie bez informacji o ich sprawdzaniu, firma może podlegać ustawie o krajowym systemie cyberbezpieczeństwa i nikt tego nie sprawdził, klienci z sektorów objętych tą ustawą przy umowie bez zasad dotyczących incydentów.
+- **Krytyczne:** brak regulaminu albo polityki tam, gdzie są wymagane, akceptacja niewiążąca (checkboxy), przy płatnej treści bez prawa zwrotu brak oświadczenia o 14 dniach, przy sprzedaży konsumentom płatny przycisk bez słowa o zapłacie, analityka albo reklamy przed zgodą (także z serwera), publiczne treści użytkowników bez żadnej drogi zgłoszenia, dane wrażliwe bez podstawy, pieniądze między stronami bez operatora, funkcja AI bez oznaczenia, prawdziwe dane w środowisku testowym.
+- **Ważne:** brak dowodu umowy powierzenia z dostawcą (z repo widać tylko brak dowodu, nie brak umowy; krytyczne dopiero, gdy twórca potwierdzi, że umowy nie ma), polityka niezgodna z kodem, brak potwierdzenia umowy na trwałym nośniku przy umowie z konsumentem, oświadczenie o utracie prawa odstąpienia sprzeczne z przyjętą polityką zwrotów, reklamacja konsumenta z terminem dłuższym niż 14 dni, decyzje moderacji bez uzasadnienia albo bez możliwości przywrócenia treści, „Użytkownik usunięty” nazwany anonimizacją, własne cookie bez zgody z niewyjaśnionym długim czasem życia, wpisy w pamięci przeglądarki nieopisane w polityce, okres w polityce, którego nic w kodzie nie realizuje, raty bez łącznej ceny, brak momentu zawarcia umowy, brak prawa do zmiany regulaminu, brak zasad dla danych po zakończeniu umowy, brak zapisu dowodu oświadczeń, brak historii działań, obniżka bez najniższej ceny z 30 dni albo z ceną „przed”, po której produkt nie był sprzedawany, opinie bez informacji o ich sprawdzaniu, firma może podlegać ustawie o krajowym systemie cyberbezpieczeństwa i nikt tego nie sprawdził, klienci z sektorów objętych tą ustawą przy umowie bez zasad dotyczących incydentów.
 - **Do uporządkowania:** luki redakcyjne (daty, adresy, wersje systemów), drobne rozjazdy opisu.
 
 ## Brief dla prawnika
@@ -84,7 +89,10 @@ Wiek · kraje · marketing, newsletter, profilowanie · powiadomienia · opinie 
 Wielkość firmy (osoby, obrót) · czym firma zarabia poza apką · klienci z sektorów objętych ustawą o krajowym systemie cyberbezpieczeństwa · wymagania klientów w umowach i ankietach · wynik wstępny z `nis2.md` z powodem
 
 ## Zakończenie korzystania
-Usuwanie konta · eksport danych · reklamacje · co zostaje po usunięciu i dlaczego
+Usuwanie konta · eksport danych (z plikami czy bez) · reklamacje · zwroty · co zostaje po usunięciu i dlaczego · tabela okresów: zbiór danych, okres, od kiedy, co kasuje (`przechowywanie-i-usuwanie.md`)
+
+## Treści użytkowników i moderacja
+[Tylko gdy apka je ma: co jest publiczne, jak wygląda zgłoszenie, decyzja, odwołanie i zawieszenie, zasady kolejności, zakres licencji i planowane użycie w promocji]
 
 ## Istniejące dokumenty
 Co jest, skąd pochodzi, znane braki (z raportu luk)
@@ -138,7 +146,7 @@ Stan na [data]. To narzędzie wspierające, nie porada prawna: pokazuje braki i 
 
 ### Co gdzie trafia
 
-- **„Dotyczy już dziś”** to luki krytyczne i ważne, które obowiązują przy obecnym stanie apki. **„Zanim…”** to luki, które zaczną boleć dopiero w stanie docelowym z etapu 0 (publikacja, płatności, nowa grupa klientów). Tytuł tej sekcji dopasuj do planu twórcy. Gdy stan docelowy nie różni się od dzisiejszego, sekcji „Zanim…” nie ma. W obu sekcjach kolejność według priorytetu z raportu luk.
+- **„Dotyczy już dziś”** to luki krytyczne i ważne, które obowiązują przy obecnym stanie apki. Pełnych kart jest najwyżej 8, w kolejności priorytetów. Pozostałe ważne zapisujesz pod nimi jako krótką listę w formacie z sekcji „Zanim…”. **„Zanim…”** to luki, które zaczną boleć dopiero w stanie docelowym z etapu 0 (publikacja, płatności, nowa grupa klientów). Tytuł tej sekcji dopasuj do planu twórcy. Gdy stan docelowy nie różni się od dzisiejszego, sekcji „Zanim…” nie ma. W obu sekcjach kolejność według priorytetu z raportu luk.
 - **„Drobne”** to luki z „Do uporządkowania”.
 - **Pełne karty mają tylko punkty z „Dotyczy już dziś”:** trzy krótkie akapity (stan, „Co z tego wynika”, „Co zrobić”), razem najwyżej około 80 słów. **„Zanim…” to lista:** tytuł, najwyżej dwa zdania i „Co zrobić” w jednym zdaniu. Szczegóły, wyliczenia dostawców i wyjątki zostają w raporcie luk pod tym samym numerem. Luki o tej samej naprawie możesz połączyć w jeden punkt z zakresem numerów (`P4-P6`).
 - **Bez paragrafów, plików, linii i oznaczeń źródeł.** Rozjazd dokumentu z kodem opisujesz po ludzku: „polityka obiecuje X, apka robi Y”.
@@ -158,4 +166,6 @@ Stan na [data]. To narzędzie wspierające, nie porada prawna: pokazuje braki i 
 - Termin albo obietnicę z dokumentu podajesz razem z sekcją, w której stoi. Termin z sekcji szczególnej (np. o logowaniu przez Facebooka) nie jest regułą ogólną dla całej apki.
 - „Najważniejsze” to pierwsze pozycje z listy luk, w tej samej kolejności priorytetów: luka z „Ważne” nie wyprzedza tam luki z „Krytyczne”.
 - W briefie nie oceniasz zgodności z prawem. Opisujesz stan i zadajesz pytania.
+- **Rozwiązania przyjęte dla innego serwisu to przykład, nie norma.** Okresy, terminy i brzmienia z oznaczeniem `[Katalog]`, `[Kursy]`, `[Społeczność]` i `[Kancelaria, data]` pokazują, na co zwrócić uwagę. Nie piszesz „powinno być 14 dni” ani „6 lat”, gdy przepis tego nie mówi: piszesz, czego w apce brakuje, a przykład podajesz w briefie.
+- Luka, która powstała przez zbędny element (nadmiarowa zgoda, oświadczenie sprzeczne z polityką zwrotów), jest tak samo ważna jak brakujący.
 - Bez danych osobowych użytkowników apki w żadnym z plików (przykłady z bazy zanonimizuj).

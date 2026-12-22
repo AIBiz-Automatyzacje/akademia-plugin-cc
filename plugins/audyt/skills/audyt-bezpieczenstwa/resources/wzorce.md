@@ -20,6 +20,7 @@ Każdy wzorzec ma dwie listy, które chronią przed błędami audytu: **fałszyw
 - Treść od użytkownika wstawiana jako HTML bez oczyszczenia, adresy z danych w `href` i `src` bez sprawdzenia protokołu (CWE-79).
 - Żądanie serwera pod adres podany przez użytkownika: podgląd linku, import z adresu, webhook wychodzący, adres obrazu do pobrania (CWE-918). Sprawdzenie adresu przed pobraniem nie wystarcza, gdy klient HTTP idzie za przekierowaniem: dozwolony adres może przekierować na adres wewnętrzny (`127.0.0.1`, `169.254.169.254`, sieć kontenerów, zapis IPv6). Sprawdź, czy kod blokuje przekierowania albo waliduje każdy skok.
 - Przekierowanie pod adres z parametru (CWE-601).
+- Eksport do CSV albo arkusza z wartościami od użytkowników: komórka zaczynająca się od `=`, `+`, `-` albo `@` wykona się jako formuła na komputerze tego, kto otworzy plik, zwykle administratora (CWE-1236).
 - Przyjmowanie plików: typ sprawdzany po zawartości, limit rozmiaru, nazwa nadawana przez serwer (CWE-434). Plik SVG albo HTML wgrany przez użytkownika i serwowany z domeny apki wykonuje skrypty w tej domenie jak każda jej strona (CWE-79): takie typy odrzucasz, serwujesz z osobnej domeny albo z nagłówkiem wymuszającym pobranie. Adres do bezpośredniego wgrania pliku (podpisany) ma limit rozmiaru i typu.
 
 **Bramki**
@@ -140,6 +141,7 @@ Co sprawdzić:
 - Reguły sprawdzają **właściciela**, nie samo zalogowanie. Zadaj pytanie testowe: co dostanie zalogowany użytkownik B, gdy poprosi o wiersze użytkownika A? (CWE-639, CWE-863)
 - Osobno odczyt, dodawanie, zmiana, usuwanie. Reguła dodawania i zmiany sprawdza też nową wartość: bez tego użytkownik przypisze wiersz komuś innemu albo sobie cudzy (CWE-863).
 - Kolumny, których użytkownik nie powinien zmieniać sam (rola, plan, status płatności, właściciel). Reguły na wierszach nie chronią kolumn (CWE-915, CWE-269).
+- To samo przy odczycie: płatna albo wewnętrzna treść w kolumnie wiersza, który jest publiczny. Interfejs pokazuje kłódkę, a zapytanie wprost do API oddaje całą kolumnę (CWE-201). Sprawdź uprawnienia do kolumn, a nie tylko to, co pobiera kod klienta. Nowa kolumna dodana do publicznej tabeli dziedziczy jej dostępność.
 - Funkcje bazy i procedury działające z podwyższonymi uprawnieniami: kto może je wywołać i czy same sprawdzają uprawnienia (CWE-269). Dynamiczny SQL w funkcji składany z parametrów (CWE-89).
 - Widoki nad chronionymi tabelami: w wielu bazach widok działa z uprawnieniami tego, kto go utworzył, i omija reguły tabeli, o ile nie włączono trybu „uprawnienia pytającego” (CWE-863). Dokładna składnia dla Supabase: `sciagi-narzedzi.md`.
 - Zasobniki plików: publiczne czy prywatne, reguły na obiektach, adresy przewidywalne czy podpisane (CWE-552, CWE-732).
@@ -175,7 +177,8 @@ Co sprawdzić:
 - Ochrona przed żądaniami z obcej strony przy logowaniu ciasteczkiem i trasach zmieniających stan (CWE-352).
 - Zapytania surowe i fragmenty SQL w ORM składane z wejścia (CWE-89).
 - Kolejność warstw: trasa zarejestrowana przed warstwą logowania, obsługa błędów zwracająca szczegóły (CWE-209).
-- Tożsamość albo adres klienta brane z nagłówków, które klient ustawia sam (CWE-346, CWE-287).
+- Tożsamość albo adres klienta brane z nagłówków, które klient ustawia sam (CWE-346, CWE-287). Sprawdź też odwrotny błąd: apka za serwerem pośredniczącym, która nie ma ustawionego zaufanego pośrednika (`trustProxy` i podobne), widzi u wszystkich ten sam adres. Limit „na adres” jest wtedy jednym wspólnym licznikiem: kilka prób logowania jednej osoby blokuje logowanie wszystkim (CWE-770).
+- Limit liczony przed rozpoznaniem użytkownika, choć miał być „na użytkownika”: sprawdź kolejność warstw.
 - Trasy administracyjne, diagnostyczne i wewnętrzne: sprawdzenie roli po stronie serwera (CWE-285).
 - Zasób zwracany po samym identyfikatorze przez kod z pełnymi uprawnieniami (plik, obraz, eksport): czy sprawdza właściciela albo stan publikacji (CWE-639).
 - Tokeny i klucze wydawane użytkownikom albo integracjom: zakres uprawnień, termin ważności, możliwość odwołania (CWE-613).
@@ -234,7 +237,7 @@ Co sprawdzić w repo:
 - Kopie zapasowe: czy istnieją, gdzie leżą, czy nie w katalogu serwowanym publicznie (CWE-552).
 - Logi: czy nie zbierają haseł, tokenów i danych osobowych (CWE-532).
 
-Czego nie widać w repo (do odczytu przez SSH w kroku 9 albo do sprawdzenia ręcznie): zapora u dostawcy serwera, logowanie do serwera (klucze zamiast haseł, konto root), aktualizacje systemu, kto ma dostęp, czy odtworzenie z kopii było próbowane.
+Czego nie widać w repo (do odczytu przez SSH w kroku 9 według `wlasny-serwer.md` albo do sprawdzenia ręcznie): zapora u dostawcy serwera, logowanie do serwera (klucze zamiast haseł, konto root), sekrety na dysku czytelne dla innych kont, aktualizacje systemu, kto ma dostęp, kopie poza serwerem i czy ktoś próbował je odtworzyć.
 
 Fałszywy spokój:
 - „Mam zaporę”, a porty kontenerów ją omijają.

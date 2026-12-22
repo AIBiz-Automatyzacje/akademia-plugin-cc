@@ -34,7 +34,8 @@ Do tego jedno pytanie o podmiot:
 | S3: naprawdę za darmo (brak płatności w kodzie i dostęp nie jest częścią płatnego produktu) | | E1, E2, K2 |
 | Dostęp do apki jest częścią produktu sprzedawanego gdzie indziej (kurs, abonament, urządzenie) | pytanie, gdzie jest regulamin tamtej sprzedaży i czy obejmuje apkę; K2 albo F3 dotyczą tamtej sprzedaży | |
 | S1 albo S3: pośrednictwo, prowizja; w kodzie pieniądze między stronami | M (pośrednictwo i platforma), P | |
-| W kodzie albo w odpowiedziach: użytkownicy widzą się nawzajem, publikują, wgrywają pliki | T (treści i inni ludzie) | |
+| W kodzie albo w odpowiedziach: użytkownicy widzą się nawzajem, publikują, wgrywają pliki | T (treści i inni ludzie), P1 (wielkość firmy) | |
+| Darmowa apka, a w kodzie zgoda marketingowa, analityka, reklamy albo promocja cudzych treści | K4 („płacenie danymi”) | |
 | W kodzie albo w planach: wywołania modelu AI | AI | |
 | W kodzie albo w planach: obniżki, przekreślone ceny, kody rabatowe, opinie, oceny | E (ceny i opinie) | |
 | Płatna apka dla konsumentów, w kodzie nie widać obniżek ani opinii | jedno pytanie potwierdzające z E1 i E3 („nie widzę obniżek ani opinii, planujesz je?”) | reszta E |
@@ -51,6 +52,9 @@ Blok P otwierasz też wtedy, gdy apka jest platformą handlową, wyszukiwarką a
 - **K1.** Czy apka jest dla dorosłych? Czy jest bramka wiekowa? Czy może trafić do dzieci?
 - **K2.** Okres próbny, odnowienie, zwroty za niewykorzystany okres: jak to działa dziś?
 - **K3.** Na kogo są konta deweloperskie Apple i Google (spółka czy osoba fizyczna)? To wpływa na to, kto jest sprzedawcą wobec użytkownika [Kwestionariusz].
+- **K4.** Do czego poza samym działaniem apki używasz danych użytkowników: newsletter z ofertami, reklamy, analityka powiązana z osobą, promocja ich treści? Podaj przykład. Przy darmowej apce od tego zależy, czy stosuje się prawo konsumenckie [Kancelaria, 8.12.2026].
+- **K5.** Czy klient dostanie zwrot w 14 dni także wtedy, gdy zaczął już korzystać? To decyzja, od której zależy treść oświadczeń w koszyku [Kursy].
+- **K6.** Raty: ile, jakie kwoty, czy następne pobierają się same? Co się dzieje przy zaległości?
 
 ## F. Firmy
 
@@ -83,7 +87,13 @@ Gdy blok P jest zamknięty (apka tylko dla konsumentów, nie platforma): o nic n
 
 - **T1.** Czy użytkownicy widzą się nawzajem, kontaktują, publikują treści widoczne dla innych?
 - **T2.** Czy wpisują dane innych osób (rodzina, dzieci, klienci, kontakty)? [Nagranie 46:40]
-- **T3.** Kto i jak usuwa treści zgłoszone jako bezprawne? [Slajd 13]
+- **T3.** Kto i jak usuwa treści zgłoszone jako bezprawne? [Slajd 13] Czy usuniętą treść da się przywrócić po odwołaniu i czy umiesz zawiesić konto bez usuwania?
+
+Gdy treści są publiczne, dopytaj też [Kancelaria, 8.12.2026]:
+- **T4.** Co decyduje o kolejności na liście i w wyszukiwarce? Czy wyróżniasz coś ręcznie, za pieniądze albo pokazujesz własne produkty?
+- **T5.** Czy sprawdzasz, że autor opinii korzystał z produktu?
+- **T6.** Gdzie poza apką pokazujesz treści użytkowników i czego używasz: linku, opisu, zrzutów, wizerunku? Co z tymi publikacjami po usunięciu treści z apki?
+- **T7.** Jakie dane o swojej treści widzi autor i co z nich zostaje po zakończeniu publikacji?
 
 ## AI
 
@@ -109,7 +119,7 @@ Gdy A2 to „tak” albo A4 to „tak”: dopytaj, kto korzysta z wyniku i co si
 ## R. Rynki i komunikacja (zawsze)
 
 - **R1.** W jakich krajach będzie dostępna? Sklepy domyślnie proponują publikację globalną [Kwestionariusz].
-- **R2.** Marketing: newsletter, powiadomienia marketingowe, profilowanie, reklamy, program poleceń.
+- **R2.** Marketing: newsletter, SMS, komunikatory, powiadomienia marketingowe, profilowanie, reklamy, program poleceń. Których marek dotyczą oferty i czy zgoda je wymienia? Do czego służy piksel: tylko pomiar czy też grupy odbiorców?
 - **R3.** Kanały kontaktu z użytkownikiem: e-mail, komunikat w apce, push. Przy logowaniu przez Apple adres e-mail może być ukryty, więc komunikat w apce bywa jedynym pewnym kanałem [README dokumentacji Nawykometru].
 
 ## B. Dane i bezpieczeństwo (zawsze, tylko to, czego nie widać w kodzie)
@@ -120,4 +130,6 @@ Pełna lista A-J kancelarii jest w `bezpieczenstwo-rodo.md`. W wywiadzie pytasz 
 - **B2.** Czy są zawarte umowy powierzenia z dostawcami (z dowodem: PDF, data akceptacji)?
 - **B3.** Czy jest wewnętrzna dokumentacja RODO: rejestr czynności, rejestr naruszeń, upoważnienia?
 - **B4.** Kopie zapasowe: gdzie, jak często, czy odtworzenie było testowane?
-- **B5.** Jak długo trzymasz dane po usunięciu konta i po zakończeniu umowy?
+- **B5.** Jak długo trzymasz dane po usunięciu konta i po zakończeniu umowy? Osobno dowody akceptacji i zgód: jak długo, od kiedy i dlaczego tyle (`przechowywanie-i-usuwanie.md`).
+- **B6.** Z jaką spółką masz umowę u każdego dostawcy (nazwa z panelu albo faktury)?
+- **B7.** Kto odbiera skrzynkę podaną w dokumentach i w jakich językach odpowiada?

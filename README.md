@@ -44,18 +44,18 @@ Drugi plugin w tym repo. Sprawdza bezpieczeństwo i stronę prawną aplikacji pr
 
 | Skill | Co robi | Co zostawia |
 |---|---|---|
-| `/audyt:audyt` | Robi obie części po kolei: bezpieczeństwo, sprawdzenie raportu przez drugiego agenta, prawo | `docs/audyt/wynik.html` i `docs/audyt/wynik.md` |
-| `/audyt:audyt-bezpieczenstwa` | Czyta kod i konfigurację. Sprawdza, kto ma dostęp do czyich danych, czy w repo nie ma kluczy, czy biblioteki nie mają znanych dziur i jak ustawione są usługi u dostawców | załącznik techniczny w `docs/audyt/zalaczniki/` |
-| `/audyt:audyt-prawny` | Sprawdza, czy regulamin, polityka prywatności i checkboxy zgadzają się z tym, co aplikacja robi (RODO, AI Act, prawo konsumenckie) | raport luk i brief dla prawnika w `docs/audyt/zalaczniki/` |
+| `/audyt:audyt` | Robi obie części po kolei: bezpieczeństwo, potem prawo. Każdy raport sprawdza drugi agent, który go nie pisał | `docs/audyt/wynik.html` i `docs/audyt/wynik.md` |
+| `/audyt:audyt-bezpieczenstwa` | Czyta kod i konfigurację. Sprawdza, kto ma dostęp do czyich danych, czy w repo nie ma kluczy, czy biblioteki nie mają znanych dziur i jak ustawione są usługi u dostawców. Gdy aplikacja stoi na Twoim serwerze, sprawdza też wejście na serwer, sekrety na dysku i kopie zapasowe | załącznik techniczny w `docs/audyt/zalaczniki/` |
+| `/audyt:audyt-prawny` | Sprawdza, czy regulamin, polityka prywatności i checkboxy zgadzają się z tym, co aplikacja robi (RODO, AI Act, prawo konsumenckie). Obejmuje cookies, okresy przechowywania danych i moderację treści użytkowników | raport luk i brief dla prawnika w `docs/audyt/zalaczniki/` |
 
-W folderze projektu wpisujesz `/audyt:audyt`. Audyt zadaje najwyżej jedno pytanie, o zgodę na doinstalowanie skanerów, których brakuje na komputerze. W naszych testach pełny przebieg trwał od 25 do 50 minut. Audyt niczego nie naprawia i nie zmienia kodu, zapisuje tylko folder `docs/audyt/`. Naprawy zlecasz asystentowi osobno, według numerów z wyniku, np. „napraw B1 i B2”.
+W folderze projektu wpisujesz `/audyt:audyt`. Audyt zadaje najwyżej jedno pytanie, o zgodę na doinstalowanie skanerów, których brakuje na komputerze. W naszych testach pełny przebieg trwał od 25 do 50 minut, a od wersji 0.10 dochodzi sprawdzenie części prawnej przez drugiego agenta. Audyt niczego nie naprawia i nie zmienia kodu, zapisuje tylko folder `docs/audyt/`. Naprawy zlecasz asystentowi osobno, według numerów z wyniku, np. „napraw B1 i B2”.
 
 ### Zanim uruchomisz
 
 - To wersja beta. Dwa przebiegi na tej samej aplikacji potrafią dać różne listy i trafny punkt z jednego może wypaść z drugiego. Brak punktu w wyniku nie znaczy, że dany obszar jest bezpieczny.
 - Część o bezpieczeństwie to przegląd kodu i konfiguracji, a nie test penetracyjny.
 - Część prawna nie jest poradą prawną. Pokazuje braki do omówienia z prawnikiem i przygotowuje dla niego brief. Metodyka pochodzi z materiałów kancelarii udostępnionych w Akademii Automatyzacji, a reguły spoza nich mają oznaczenie `[Dodatek AI]`.
-- Audyt czyta ustawienia u dostawców (GitHub, baza, hosting) narzędziami zalogowanymi na Twoim komputerze, tylko do odczytu. Jeśli tego nie chcesz, dopisz w poleceniu „tylko kod” albo „bez produkcji”.
+- Audyt czyta ustawienia u dostawców (GitHub, baza, hosting) i na Twoim serwerze (przez SSH, jeśli jest skonfigurowany) narzędziami zalogowanymi na Twoim komputerze, tylko do odczytu. Jeśli tego nie chcesz, dopisz w poleceniu „tylko kod” albo „bez produkcji”.
 - Wynik to mapa słabych miejsc Twojej aplikacji. W publicznym repozytorium audyt sam wyłącza folder `docs/audyt/` z Gita. Nie dodawaj go tam ręcznie.
 - Uruchamiaj na Opusie. W naszym teście Sonnet znalazł te same problemy, ale częściej mylił się w ocenie ich wagi.
 - W sesji bez okna (`claude -p`, zadanie z harmonogramu) ustaw zmienną `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`. Bez niej Claude Code przerywa zadania w tle po 10 minutach i audyt się nie kończy.
